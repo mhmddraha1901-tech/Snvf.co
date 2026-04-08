@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNVF.CO | Official Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card:hover .product-action {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .cart-badge {
+            font-size: 10px;
+            padding: 2px 5px;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <h1 class="text-2xl font-bold tracking-tighter">SNVF<span class="text-gray-400">.CO</span></h1>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+                    <a href="#" class="hover:text-gray-500 transition">Beranda</a>
+                    <a href="#shop" class="hover:text-gray-500 transition">Koleksi</a>
+                    <a href="#new-arrivals" class="hover:text-gray-500 transition">Terbaru</a>
+                    <a href="#about" class="hover:text-gray-500 transition">Tentang Kami</a>
+                </div>
+
+                <div class="flex items-center space-x-5">
+                    <button class="hover:text-gray-500"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <div class="relative cursor-pointer" onclick="toggleCart()">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-black text-white rounded-full cart-badge">0</span>
+                    </div>
+                    <button class="md:hidden"><i class="fa-solid fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center hero-gradient overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=2000" alt="Latar belakang toko" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 text-center px-4">
+            <h2 class="text-sm uppercase tracking-[0.3em] mb-4 text-gray-600 font-semibold">Koleksi Musim 2024</h2>
+            <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-tight">Elevate Your Style<br>With SNVF.CO</h1>
+            <a href="#shop" class="inline-block bg-black text-white px-10 py-4 text-sm font-bold uppercase tracking-widest hover:bg-gray-800 transition transform hover:-translate-y-1">
+                Belanja Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="relative h-80 overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1000" alt="Wanita" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black bg-opacity-20 flex items-end p-8">
+                    <h3 class="text-white text-2xl font-bold italic">Wanita</h3>
+                </div>
+            </div>
+            <div class="relative h-80 overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1505022610485-0249ba5b3675?auto=format&fit=crop&q=80&w=1000" alt="Pria" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black bg-opacity-20 flex items-end p-8">
+                    <h3 class="text-white text-2xl font-bold italic">Pria</h3>
+                </div>
+            </div>
+            <div class="relative h-80 overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=1000" alt="Aksesoris" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black bg-opacity-20 flex items-end p-8">
+                    <h3 class="text-white text-2xl font-bold italic">Aksesoris</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Shop Section -->
+    <section id="shop" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">Koleksi Unggulan</h2>
+                    <p class="text-gray-500">Pilihan terbaik untuk gaya harian Anda.</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <a href="#" class="text-sm font-bold border-b-2 border-black pb-1 hover:text-gray-600 hover:border-gray-600 transition">Lihat Semua</a>
+                </div>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
+                <!-- Product 1 -->
+                <div class="product-card group">
+                    <div class="relative aspect-[3/4] bg-white overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=800" alt="Produk 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="product-action absolute bottom-4 left-4 right-4 opacity-0 transform translate-y-4 transition-all duration-300">
+                            <button onclick="addToCart('Minimalist Tee', 249000)" class="w-full bg-white text-black text-xs font-bold py-3 uppercase hover:bg-black hover:text-white transition">Tambah ke Keranjang</button>
+                        </div>
+                    </div>
+                    <h3 class="font-medium text-sm">Minimalist Tee - White</h3>
+                    <p class="text-gray-500 text-sm mt-1">Rp 249.000</p>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card group">
+                    <div class="relative aspect-[3/4] bg-white overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=800" alt="Produk 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="product-action absolute bottom-4 left-4 right-4 opacity-0 transform translate-y-4 transition-all duration-300">
+                            <button onclick="addToCart('Essential Jacket', 899000)" class="w-full bg-white text-black text-xs font-bold py-3 uppercase hover:bg-black hover:text-white transition">Tambah ke Keranjang</button>
+                        </div>
+                    </div>
+                    <h3 class="font-medium text-sm">Essential Jacket - Black</h3>
+                    <p class="text-gray-500 text-sm mt-1">Rp 899.000</p>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card group">
+                    <div class="relative aspect-[3/4] bg-white overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&q=80&w=800" alt="Produk 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="product-action absolute bottom-4 left-4 right-4 opacity-0 transform translate-y-4 transition-all duration-300">
+                            <button onclick="addToCart('Urban Leather Hoodie', 1249000)" class="w-full bg-white text-black text-xs font-bold py-3 uppercase hover:bg-black hover:text-white transition">Tambah ke Keranjang</button>
+                        </div>
+                    </div>
+                    <h3 class="font-medium text-sm">Urban Leather Hoodie</h3>
+                    <p class="text-gray-500 text-sm mt-1">Rp 1.249.000</p>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card group">
+                    <div class="relative aspect-[3/4] bg-white overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&q=80&w=800" alt="Produk 4" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="product-action absolute bottom-4 left-4 right-4 opacity-0 transform translate-y-4 transition-all duration-300">
+                            <button onclick="addToCart('Selvedge Denim', 750000)" class="w-full bg-white text-black text-xs font-bold py-3 uppercase hover:bg-black hover:text-white transition">Tambah ke Keranjang</button>
+                        </div>
+                    </div>
+                    <h3 class="font-medium text-sm">Selvedge Denim - Indigo</h3>
+                    <p class="text-gray-500 text-sm mt-1">Rp 750.000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div>
+                <i class="fa-solid fa-truck-fast text-3xl mb-4"></i>
+                <h4 class="font-bold uppercase tracking-widest text-sm mb-2">Gratis Ongkir</h4>
+                <p class="text-gray-500 text-sm">Untuk pesanan di atas Rp 500.000</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-rotate-left text-3xl mb-4"></i>
+                <h4 class="font-bold uppercase tracking-widest text-sm mb-2">30 Hari Pengembalian</h4>
+                <p class="text-gray-500 text-sm">Kebijakan pengembalian tanpa ribet</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-shield-halved text-3xl mb-4"></i>
+                <h4 class="font-bold uppercase tracking-widest text-sm mb-2">Pembayaran Aman</h4>
+                <p class="text-gray-500 text-sm">Keamanan data terjamin 100%</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <h2 class="text-2xl font-bold mb-6">SNVF.CO</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed">Mendefinisikan ulang gaya modern dengan kualitas premium sejak 2024.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-widest text-xs mb-6">Bantuan</h4>
+                    <ul class="text-gray-400 text-sm space-y-4">
+                        <li><a href="#" class="hover:text-white transition">Lacak Pesanan</a></li>
+                        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition">Kontak Kami</a></li>
+                        <li><a href="#" class="hover:text-white transition">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-widest text-xs mb-6">Toko</h4>
+                    <ul class="text-gray-400 text-sm space-y-4">
+                        <li><a href="#" class="hover:text-white transition">Pria</a></li>
+                        <li><a href="#" class="hover:text-white transition">Wanita</a></li>
+                        <li><a href="#" class="hover:text-white transition">Aksesoris</a></li>
+                        <li><a href="#" class="hover:text-white transition">Diskon</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-widest text-xs mb-6">Berlangganan</h4>
+                    <p class="text-gray-400 text-sm mb-4">Dapatkan update terbaru dan penawaran eksklusif.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email Anda" class="bg-transparent border border-gray-700 px-4 py-2 w-full text-sm focus:outline-none focus:border-white">
+                        <button class="bg-white text-black px-4 py-2 text-xs font-bold uppercase hover:bg-gray-200 transition">Gabung</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 uppercase tracking-widest">
+                <p>&copy; 2024 SNVF.CO. Hak Cipta Dilindungi.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-instagram text-lg"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-facebook-f text-lg"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-twitter text-lg"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-tiktok text-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar (Overlay) -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-[60] hidden transition-opacity duration-300"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-[70] transform translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center border-b pb-6 mb-6">
+                <h3 class="text-xl font-bold uppercase tracking-widest">Keranjang</h3>
+                <button onclick="toggleCart()" class="text-2xl">&times;</button>
+            </div>
+            <div id="cart-items" class="flex-grow overflow-y-auto">
+                <!-- Items will be injected here -->
+                <p class="text-center text-gray-400 mt-10">Keranjang Anda kosong.</p>
+            </div>
+            <div class="border-t pt-6 mt-6">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="font-bold uppercase text-sm tracking-widest">Total</span>
+                    <span id="cart-total" class="font-bold text-xl">Rp 0</span>
+                </div>
+                <button class="w-full bg-black text-white py-4 font-bold uppercase tracking-widest hover:bg-gray-800 transition">Checkout Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartCount = document.getElementById('cart-count');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalDisplay = document.getElementById('cart-total');
+
+        function toggleCart() {
+            const isHidden = cartSidebar.classList.contains('translate-x-full');
+            if (isHidden) {
+                cartSidebar.classList.remove('translate-x-full');
+                cartOverlay.classList.remove('hidden');
+            } else {
+                cartSidebar.classList.add('translate-x-full');
+                cartOverlay.classList.add('hidden');
+            }
+        }
+
+        cartOverlay.addEventListener('click', toggleCart);
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            
+            // Visual feedback
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "BERHASIL!";
+            btn.classList.add('bg-green-600', 'text-white');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.remove('bg-green-600', 'text-white');
+            }, 1000);
+        }
+
+        function updateCartUI() {
+            cartCount.innerText = cart.length;
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-center text-gray-400 mt-10">Keranjang Anda kosong.</p>';
+                cartTotalDisplay.innerText = 'Rp 0';
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map((item, index) => `
+                <div class="flex justify-between items-center mb-4 pb-4 border-b border-gray-50">
+                    <div>
+                        <h4 class="text-sm font-bold uppercase">${item.name}</h4>
+                        <p class="text-gray-500 text-xs">Rp ${item.price.toLocaleString('id-ID')}</p>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotalDisplay.innerText = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+    </script>
+</body>
+</html>
